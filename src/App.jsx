@@ -1,27 +1,28 @@
-import React from 'react'
-import Hero from './components/Hero'
 import Navbar from './components/Navbar'
-import About from './components/About'
-import Schedule from './components/Schedule'
-import Prizes from './components/Prizes'
-import Sponsors from './components/Sponsors'
-import Footer from './components/Footer'
-import Stars from './components/Stars'
+import Lines from './components/Lines'
+import { heroLines } from './components/Hero'
+import { aboutLines } from './components/About'
+import { trackLines } from './components/Tracks'
+import { scheduleLines } from './components/Schedule'
+import { sponsorLines } from './components/Sponsors'
+import { footerLines } from './components/Footer'
+
+const groups = [heroLines, aboutLines, trackLines, scheduleLines, sponsorLines, footerLines]
 
 function App() {
+  let start = 1
+  const rendered = groups.map((items, i) => {
+    const block = <Lines key={i} items={items} start={start} />
+    start += items.length
+    return block
+  })
+
   return (
     <div className="app">
-      <Stars />
       <Navbar />
-      <Hero />
-      <About />
-      <Schedule />
-      <Prizes />
-      <Sponsors />
-      <Footer />
+      <main className="sheet">{rendered}</main>
     </div>
   )
 }
 
 export default App
-

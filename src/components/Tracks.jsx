@@ -1,0 +1,16 @@
+export const trackLines = [
+  { id: 'tracks', center: true, content: <h2>Tracks</h2> },
+  { blank: true },
+  { content: <h3 className="track-name"><span>01</span><span>Casino Hacks</span></h3> },
+  { content: <p className="hang">Games of chance and the floor around them. Tables, odds, dealers, chips, and the house.</p> },
+  { blank: true },
+  { content: <h3 className="track-name"><span>02</span><span>Retro Hack</span></h3> },
+  { content: <p className="hang">Cartridges, cabinets, pixels, and the constraints of older machines.</p> },
+  { blank: true },
+  { content: <h3 className="track-name"><span>03</span><span>To be announced</span></h3> },
+  { content: <p className="hang">Still being decided.</p> },
+  { blank: true },
+  { content: 'Prizes coming soon.' },
+  { blank: true },
+  { blank: true },
+]

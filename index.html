@@ -3,79 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="ProfHacks 2026 - Space Cowboys Edition. Saddle up for the ultimate hackathon adventure in the final frontier!" />
-    <meta name="keywords" content="hackathon, ProfHacks, space cowboys, coding, innovation, technology" />
+    <meta name="description" content="ProfHacks 2027 is a game hack. Three tracks: Casino Hacks, Retro Hack, and one still to be announced." />
+    <meta name="keywords" content="hackathon, ProfHacks, game hack, casino, retro, Rowan" />
     <meta name="author" content="ProfHacks" />
-    
-    <!-- Open Graph / Facebook -->
+    <meta name="theme-color" content="#ffffff" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="ProfHacks 2026 - Space Cowboys" />
-    <meta property="og:description" content="Saddle up, space rangers! The ultimate hackathon adventure awaits in the final frontier." />
-    
-    <!-- Twitter -->
+    <meta property="og:title" content="ProfHacks 2027: Game Hack" />
+    <meta property="og:description" content="A 12-hour hackathon. Build something you can play. Tracks: Casino Hacks, Retro Hack, and one still to be announced." />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ProfHacks 2026 - Space Cowboys" />
-    <meta name="twitter:description" content="Saddle up, space rangers! The ultimate hackathon adventure awaits." />
-    
-    <title>ProfHacks 2026 - Space Cowboys</title>
-    
-    <!-- Google Fonts -->
+    <meta name="twitter:title" content="ProfHacks 2027: Game Hack" />
+    <meta name="twitter:description" content="A 12-hour hackathon. Build something you can play." />
+
+    <title>ProfHacks 2027: Game Hack</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-    
-    <!-- Favicon -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    
-    <!-- Remove cursor attributes -->
+
     <script>
       (function() {
         function removeCursorAttr() {
           const root = document.getElementById('root');
-          if (root) {
-            root.removeAttribute('data-cursor-element-id');
-          }
+          if (root) root.removeAttribute('data-cursor-element-id');
         }
-        
-        // Remove immediately if root exists
         removeCursorAttr();
-        
-        // Remove on DOM ready
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', removeCursorAttr);
-        } else {
-          removeCursorAttr();
         }
-        
-        // Watch for attribute changes on root element
         setTimeout(function() {
           const root = document.getElementById('root');
-          if (root) {
-            const observer = new MutationObserver(function(mutations) {
-              mutations.forEach(function(mutation) {
-                if (mutation.type === 'attributes' && 
-                    mutation.attributeName === 'data-cursor-element-id') {
-                  const target = mutation.target;
-                  if (target && target.hasAttribute('data-cursor-element-id')) {
-                    target.removeAttribute('data-cursor-element-id');
-                  }
-                }
-              });
+          if (!root) return;
+          const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+              if (mutation.type === 'attributes' && mutation.attributeName === 'data-cursor-element-id') {
+                mutation.target.removeAttribute('data-cursor-element-id');
+              }
             });
-            
-            observer.observe(root, {
-              attributes: true,
-              attributeFilter: ['data-cursor-element-id']
-            });
-          }
+          });
+          observer.observe(root, { attributes: true, attributeFilter: ['data-cursor-element-id'] });
         }, 100);
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-D5ULngZ2.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-SPSjIccR.css">
   </head>
-  
   <body>
     <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

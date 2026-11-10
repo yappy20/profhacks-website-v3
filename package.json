@@ -1,7 +1,7 @@
 {
   "name": "profhacks2025-website",
   "version": "1.0.0",
-  "description": "ProfHacks 2025 Website - Space Cowboys Edition",
+  "description": "ProfHacks 2027 Website - Game Hack",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -20,7 +20,7 @@
     "@vitejs/plugin-react": "^4.2.1",
     "vite": "^5.0.8"
   },
-  "keywords": ["hackathon", "profhacks", "space cowboys"],
+  "keywords": ["hackathon", "profhacks", "game hack"],
   "author": "",
   "license": "ISC"
 }
