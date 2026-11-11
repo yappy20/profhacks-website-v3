@@ -1,3 +1,5 @@
+import Stipple from './Stipple'
+
 const registerUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdumgUNuPOQbM0TsbCS0n6mQSwiDPvM8ZVfbzNFh5x118El0g/viewform'
 const volunteerUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSf4Hq7LqJCgmp-SYuQfYS0gp60PtkUVEjKHQNWHBEXvrSzwwQ/viewform?usp=dialog'
 
@@ -39,5 +41,6 @@ export const heroLines = [
     ),
   },
   { blank: true },
+  { figure: true, content: <Stipple /> },
   { blank: true },
 ]
