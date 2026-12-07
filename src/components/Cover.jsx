@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 
 const LINES = ['ProfHacks', 'Game Hack', '2027']
 const DIGITS = '0123456789'
@@ -45,8 +45,59 @@ function Flap({ char, lockAt, reduce }) {
   )
 }
 
+function easternMidnight(year, month, day) {
+  const timeZone = 'America/New_York'
+  let utc = Date.UTC(year, month - 1, day, 5, 0, 0)
+  const format = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  })
+  for (let i = 0; i < 3; i += 1) {
+    const parts = Object.fromEntries(format.formatToParts(new Date(utc)).map((part) => [part.type, part.value]))
+    const shown = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second)
+    utc += Date.UTC(year, month - 1, day) - shown
+  }
+  return utc
+}
+
+const OPENING = easternMidnight(2027, 2, 13)
+
+function remaining(now) {
+  const total = Math.max(0, Math.floor((OPENING - now) / 1000))
+  return [
+    [Math.floor(total / 86400), 1, 'Days'],
+    [Math.floor((total % 86400) / 3600), 2, 'Hrs'],
+    [Math.floor((total % 3600) / 60), 2, 'Min'],
+    [total % 60, 2, 'Sec'],
+  ]
+}
+
+function Countdown({ now }) {
+  return (
+    <div className="cover-count" role="timer" aria-label="Countdown to 12:00 AM Eastern on February 13, 2027">
+      {remaining(now).map(([value, pad, label], i) => (
+        <Fragment key={label}>
+          {i > 0 ? <span className="cover-colon" aria-hidden="true">:</span> : null}
+          <span className="cover-unit">
+            <span className="cover-num">{String(value).padStart(pad, '0')}</span>
+            <span className="cover-unit-label">{label}</span>
+          </span>
+        </Fragment>
+      ))}
+    </div>
+  )
+}
+
 function Cover({ onDone }) {
   const [leaving, setLeaving] = useState(false)
+  const [now, setNow] = useState(() => Date.now())
+  const open = now >= OPENING
 
   useEffect(() => {
     const previous = document.body.style.overflow
@@ -55,6 +106,12 @@ function Cover({ onDone }) {
       document.body.style.overflow = previous
     }
   }, [])
+
+  useEffect(() => {
+    if (open) return undefined
+    const id = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => window.clearInterval(id)
+  }, [open])
 
   const enter = () => {
     if (leaving) return
@@ -89,9 +146,13 @@ function Cover({ onDone }) {
             </span>
           ))}
         </h1>
-        <button className="btn cover-enter" type="button" onClick={enter} autoFocus>
-          Enter →
-        </button>
+        {open ? (
+          <button className="btn cover-enter" type="button" onClick={enter} autoFocus>
+            Enter →
+          </button>
+        ) : (
+          <Countdown now={now} />
+        )}
       </div>
     </div>
   )
