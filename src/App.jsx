@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Cover from './components/Cover'
+import Admin, { isAdmin } from './components/Admin'
 import Lines from './components/Lines'
 import { heroLines } from './components/Hero'
 import { aboutLines } from './components/About'
@@ -13,7 +14,20 @@ import { exhibitLines } from './components/Exhibit'
 const rest = [aboutLines, trackLines, scheduleLines, sponsorLines, footerLines]
 
 function App() {
-  const [entered, setEntered] = useState(false)
+  const [entered, setEntered] = useState(isAdmin)
+  const [admin, setAdmin] = useState(() => window.location.hash === '#admin')
+
+  useEffect(() => {
+    const read = () => setAdmin(window.location.hash === '#admin')
+    window.addEventListener('hashchange', read)
+    return () => window.removeEventListener('hashchange', read)
+  }, [])
+
+  function unlock() {
+    window.history.replaceState(null, '', window.location.pathname)
+    setEntered(true)
+  }
+
   const afterHero = heroLines.length + 1
   const afterExhibit = afterHero + exhibitLines.length
   let start = afterExhibit
@@ -25,7 +39,7 @@ function App() {
 
   return (
     <div className="app">
-      {entered ? null : <Cover onDone={() => setEntered(true)} />}
+      {entered ? null : admin ? <Admin onDone={unlock} /> : <Cover onDone={() => setEntered(true)} />}
       <Navbar />
       <main className="sheet" key={entered ? 'live' : 'held'}>
         <Lines items={heroLines} start={1} print />

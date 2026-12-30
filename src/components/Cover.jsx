@@ -126,6 +126,7 @@ function Cover({ onDone }) {
 
   return (
     <div className={`cover${leaving ? ' leave' : ''}`}>
+      <a className="admin-link" href="#admin">Admin</a>
       <div className="cover-sheet">
         <h1>
           <span className="cover-read">ProfHacks Game Hack 2027</span>

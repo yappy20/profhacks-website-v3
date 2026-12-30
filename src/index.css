@@ -184,6 +184,67 @@ button {
   color: #fff;
 }
 
+/* Admin: the link fills the top right corner and shows on hover or focus */
+
+.admin-link {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  height: 5rem;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.admin-link:hover,
+.admin-link:focus-visible {
+  opacity: 1;
+}
+
+.cover a:focus-visible,
+.cover button:focus-visible,
+.admin-form input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.admin-link:focus-visible {
+  outline-offset: -6px;
+}
+
+.cover .admin-form {
+  width: min(22rem, 100%);
+  gap: 0.8rem;
+}
+
+.admin-form input {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  font: inherit;
+  font-size: 16px;
+  color: #fff;
+  background: #000;
+  border: 1px solid #fff;
+  border-radius: 0;
+}
+
+.admin-error {
+  min-height: 1.55em;
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.admin-back {
+  color: #fff;
+}
+
 /* Nav */
 
 .navbar {
