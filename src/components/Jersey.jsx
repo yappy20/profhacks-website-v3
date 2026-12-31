@@ -1,41 +1,54 @@
 import { useEffect, useRef } from 'react'
 
+// First and last filled column of each row, traced from New Jersey's county outlines.
 const EDGES = [
-  [8, 10],
-  [7, 11],
-  [6, 13],
-  [5, 15],
-  [4, 17],
-  [3, 17],
-  [2, 17],
-  [2, 17],
+  [11, 12],
+  [10, 14],
+  [10, 16],
+  [10, 17],
+  [9, 19],
+  [8, 21],
+  [7, 22],
+  [7, 22],
+  [7, 22],
+  [7, 22],
+  [6, 21],
+  [5, 21],
+  [5, 20],
+  [6, 18],
+  [7, 18],
+  [7, 17],
+  [7, 19],
+  [8, 21],
+  [9, 21],
+  [10, 21],
+  [11, 21],
+  [12, 21],
+  [11, 21],
+  [9, 20],
+  [8, 20],
+  [7, 20],
+  [6, 20],
+  [3, 20],
+  [2, 20],
+  [2, 19],
+  [1, 19],
+  [1, 18],
+  [1, 18],
+  [1, 17],
+  [1, 17],
   [2, 16],
-  [3, 16],
-  [4, 16],
-  [5, 16],
-  [6, 16],
-  [7, 16],
-  [6, 16],
-  [5, 16],
-  [4, 16],
-  [3, 16],
-  [2, 16],
-  [1, 16],
-  [0, 16],
-  [0, 16],
-  [0, 15],
-  [0, 14],
-  [0, 13],
-  [1, 12],
-  [2, 11],
-  [3, 10],
-  [4, 10],
-  [4, 9],
-  [5, 8],
-  [6, 7],
+  [3, 15],
+  [5, 13],
+  [6, 12],
+  [9, 12],
+  [10, 11],
+  [9, 11],
+  [9, 10],
+  [9, 9],
 ]
 
-const ROWAN = { x: 4, y: 21 }
+const ROWAN = { x: 6, y: 29 }
 
 function Jersey() {
   const ref = useRef(null)
@@ -58,7 +71,7 @@ function Jersey() {
       ctx.clearRect(0, 0, width, height)
 
       const rows = EDGES.length
-      const cols = 18
+      const cols = 24
       const labelW = 72
       const cell = Math.min(10, Math.floor((height - 4) / rows), Math.floor((width - labelW - 4) / cols))
       const size = Math.max(3, cell - 1)
@@ -67,8 +80,8 @@ function Jersey() {
       const left = Math.round(labelW + Math.max(0, (width - labelW - mapW) / 2))
       const top = Math.round(Math.max(0, (height - mapH) / 2))
       const elapsed = reduce ? 99999 : started ? now - started : 0
-      const shown = Math.min(rows, Math.floor(elapsed / 42))
-      const marked = elapsed > rows * 42 + 420
+      const shown = Math.min(rows, Math.floor(elapsed / 30))
+      const marked = elapsed > rows * 30 + 420
 
       ctx.fillStyle = '#111'
       for (let y = 0; y < shown; y += 1) {
@@ -102,7 +115,7 @@ function Jersey() {
     const frame = (now) => {
       paint(now)
       const elapsed = started ? now - started : 0
-      const done = reduce || (started && elapsed > EDGES.length * 42 + 420)
+      const done = reduce || (started && elapsed > EDGES.length * 30 + 420)
       if (!done) raf = requestAnimationFrame(frame)
     }
     const begin = () => {
